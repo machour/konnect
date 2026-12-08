@@ -69,14 +69,15 @@ public function initPayment(array $params): array
 
 ```php
 $response = $konnect->initPayment([
+    "receiverWalletId" => "your-wallet-id", // required, from your Konnect dashboard
+    "token" => "TND", // as in the official example
     "amount" => 10000, // millimes
     "type" => "immediate",
     "description" => "payment description",
-     "acceptedPaymentMethods" => [
+    "acceptedPaymentMethods" => [
         "wallet",
         "bank_card",
         "e-DINAR"
-    ]
     ],
     "lifespan" => 10, // minutes
     "checkoutForm" => true,
@@ -126,19 +127,16 @@ If however, something is wrong with the Konnect server, a `PSR-18` exception wil
 ```php
 try {
     $response = $konnect->initPayment([/* ... */]);
-    
-    } catch (ApiException $e) {
-        // HTTP status code
-        echo $e->getCode();
-        // HTTP status message
-        echo $e->getMessage();
-        // Konnect API usage errors
-        var_dump($e->errors);
-    
-    } catch (\Psr\Http\Client\ClientExceptionInterface $e) {
-        // Transport error, something is wrong with the Konnect API, and they're
-        // probably already working on that
-    }
+} catch (ApiException $e) {
+    // HTTP status code
+    echo $e->getCode();
+    // HTTP status message
+    echo $e->getMessage();
+    // Konnect API usage errors
+    var_dump($e->errors);
+} catch (\Psr\Http\Client\ClientExceptionInterface $e) {
+    // Transport error, something is wrong with the Konnect API, and they're
+    // probably already working on that
 }
 ```
 
